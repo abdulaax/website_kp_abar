@@ -1,0 +1,312 @@
+/* ==========================================================================
+   Style Utama: Sistem Penjadwalan Layanan dan Pendaftaran Konsultasi
+   KUA Kecamatan Medan Marelan
+   ========================================================================== */
+
+:root {
+  --kua-primary: #0f5132;       /* Hijau KUA yang tenang dan profesional */
+  --kua-primary-hover: #0b3d26;
+  --kua-dark: #1e293b;
+  --kua-muted: #64748b;
+  --kua-border: #e2e8f0;
+  --kua-bg: #ffffff;
+  --kua-surface: #f8fafc;
+}
+
+body {
+  font-family: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  background-color: var(--kua-bg);
+  color: var(--kua-dark);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Wrapper utama agar footer selalu di bawah */
+.main-content {
+  flex: 1 0 auto;
+}
+
+/* Navbar Publik */
+.navbar-kua {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--kua-border);
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+}
+
+.navbar-kua .navbar-brand {
+  font-weight: 700;
+  color: var(--kua-dark);
+  letter-spacing: -0.01em;
+}
+
+.navbar-kua .nav-link {
+  color: #475569;
+  font-weight: 500;
+  padding: 0.5rem 0.9rem;
+  border-bottom: 2px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.navbar-kua .nav-link:hover {
+  color: var(--kua-primary);
+}
+
+/* Menu aktif bergaris bawah sesuai mockup */
+.navbar-kua .nav-link.active {
+  color: var(--kua-dark);
+  font-weight: 600;
+  border-bottom: 2px solid var(--kua-dark);
+}
+
+/* Hero Section Beranda */
+.hero-section {
+  background-color: #ffffff;
+  border: 1px solid var(--kua-border);
+  border-radius: 12px;
+  padding: 3rem 1.5rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+@media (min-width: 768px) {
+  .hero-section {
+    padding: 4rem 3rem;
+  }
+}
+
+.hero-title {
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1.3;
+  color: var(--kua-dark);
+}
+
+@media (min-width: 768px) {
+  .hero-title {
+    font-size: 2.15rem;
+  }
+}
+
+/* Kartu Layanan & Kartu Konten */
+.card-kua {
+  background-color: #ffffff;
+  border: 1px solid var(--kua-border);
+  border-radius: 12px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+
+.card-kua:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+  border-color: #cbd5e1;
+}
+
+.icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 10px;
+  background-color: #ecfdf5;
+  color: var(--kua-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  border: 1px solid #d1fae5;
+}
+
+/* Tombol utama & sekunder bersih */
+.btn-kua {
+  background-color: var(--kua-primary);
+  border-color: var(--kua-primary);
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.btn-kua:hover,
+.btn-kua:focus {
+  background-color: var(--kua-primary-hover);
+  border-color: var(--kua-primary-hover);
+  color: #ffffff;
+}
+
+.btn-outline-kua {
+  border-color: var(--kua-dark);
+  color: var(--kua-dark);
+  font-weight: 500;
+  background-color: #ffffff;
+}
+
+.btn-outline-kua:hover {
+  background-color: var(--kua-dark);
+  color: #ffffff;
+}
+
+/* Footer Publik */
+.footer-kua {
+  background-color: #ffffff;
+  border-top: 1px solid var(--kua-border);
+  color: var(--kua-muted);
+  font-size: 0.9rem;
+  padding: 1.25rem 0;
+  margin-top: 3rem;
+}
+
+/* ==========================================================================
+   Layout Panel Admin & Petugas
+   ========================================================================== */
+.admin-wrapper {
+  display: flex;
+  min-height: 100vh;
+  background-color: var(--kua-surface);
+}
+
+.admin-sidebar {
+  width: 250px;
+  background-color: #ffffff;
+  border-right: 1px solid var(--kua-border);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-sidebar .sidebar-header {
+  padding: 1.25rem 1.25rem;
+  border-bottom: 1px solid var(--kua-border);
+  font-weight: 700;
+  font-size: 1.05rem;
+  color: var(--kua-dark);
+}
+
+.admin-sidebar .nav-link {
+  color: #475569;
+  font-weight: 500;
+  padding: 0.7rem 1.25rem;
+  border-radius: 8px;
+  margin: 0.15rem 0.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.admin-sidebar .nav-link:hover {
+  background-color: #f1f5f9;
+  color: var(--kua-dark);
+}
+
+.admin-sidebar .nav-link.active {
+  background-color: var(--kua-primary);
+  color: #ffffff;
+}
+
+.admin-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.admin-topbar {
+  background-color: #ffffff;
+  border-bottom: 1px solid var(--kua-border);
+  padding: 0.9rem 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.admin-content {
+  padding: 1.5rem;
+  flex: 1 0 auto;
+}
+
+/* Kartu Statistik Dashboard */
+.stat-card {
+  background-color: #ffffff;
+  border: 1px solid var(--kua-border);
+  border-radius: 10px;
+  padding: 1.25rem;
+  text-align: center;
+  height: 100%;
+}
+
+.stat-card .stat-label {
+  font-size: 0.85rem;
+  color: var(--kua-muted);
+  font-weight: 500;
+  margin-bottom: 0.35rem;
+}
+
+.stat-card .stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--kua-dark);
+  line-height: 1.2;
+}
+
+/* Tabel Rapi */
+.table-kua th {
+  background-color: #f8fafc;
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: #334155;
+  border-bottom-width: 1px;
+  white-space: nowrap;
+}
+
+.table-kua td {
+  vertical-align: middle;
+  font-size: 0.925rem;
+}
+
+/* Status Badge */
+.badge-status {
+  font-weight: 500;
+  padding: 0.4em 0.7em;
+  border-radius: 6px;
+}
+
+/* Halaman Login */
+.login-card {
+  max-width: 440px;
+  width: 100%;
+  background-color: #ffffff;
+  border: 1px solid var(--kua-border);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.05);
+}
+
+/* Penyesuaian Mobile */
+@media (max-width: 991.98px) {
+  .admin-sidebar-desktop {
+    display: none;
+  }
+  .navbar-kua .nav-link.active {
+    border-bottom: none;
+    border-left: 3px solid var(--kua-dark);
+    padding-left: 0.75rem;
+  }
+}
+
+/* Mode Cetak untuk Halaman Rekap */
+@media print {
+  .no-print,
+  .admin-sidebar,
+  .admin-topbar {
+    display: none !important;
+  }
+  .admin-wrapper {
+    display: block;
+    background-color: #ffffff;
+  }
+  .admin-content {
+    padding: 0;
+  }
+  .card,
+  .stat-card {
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+  }
+}

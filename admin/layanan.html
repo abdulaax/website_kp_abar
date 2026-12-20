@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Layanan - Panel Admin KUA Medan Marelan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-wrapper">
+    <aside id="sidebarDesktop" class="admin-sidebar admin-sidebar-desktop"></aside>
+
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMobile" aria-labelledby="sidebarMobileLabel">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold" id="sidebarMobileLabel">Panel Admin</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+      </div>
+      <div class="offcanvas-body" id="sidebarMobileBody"></div>
+    </div>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMobile">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <h1 class="h5 fw-bold mb-0">Kelola Layanan</h1>
+        </div>
+        <div id="topbarUserInfo" class="small"></div>
+      </header>
+
+      <main class="admin-content">
+        <div id="alertLayanan" class="d-none mb-3"></div>
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <p class="text-secondary small mb-0">Kelola jenis layanan konsultasi yang tampil kepada masyarakat.</p>
+          <button type="button" id="btnTambahLayanan" class="btn btn-kua btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Tambah Layanan
+          </button>
+        </div>
+
+        <div class="card card-kua overflow-hidden">
+          <div class="table-responsive">
+            <table class="table table-hover table-kua mb-0">
+              <thead>
+                <tr>
+                  <th class="ps-3">No</th>
+                  <th>Nama Layanan</th>
+                  <th>Deskripsi</th>
+                  <th class="text-center">Durasi</th>
+                  <th class="text-center">Status</th>
+                  <th class="text-center pe-3">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelLayananBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Tambah / Ubah Layanan -->
+  <div class="modal fade" id="modalLayanan" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="judulModalLayanan">Tambah Layanan</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <form id="formLayanan">
+          <div class="modal-body">
+            <input type="hidden" id="idLayanan">
+            <div class="mb-3">
+              <label for="namaLayanan" class="form-label small fw-semibold">Nama Layanan <span class="text-danger">*</span></label>
+              <input type="text" id="namaLayanan" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="deskripsiLayanan" class="form-label small fw-semibold">Deskripsi <span class="text-danger">*</span></label>
+              <textarea id="deskripsiLayanan" class="form-control" rows="2" required></textarea>
+            </div>
+            <div class="row g-2">
+              <div class="col-6">
+                <label for="durasiMenit" class="form-label small fw-semibold">Durasi (Menit) <span class="text-danger">*</span></label>
+                <input type="number" id="durasiMenit" class="form-control" min="10" max="240" value="60" required>
+              </div>
+              <div class="col-6">
+                <label for="statusLayanan" class="form-label small fw-semibold">Status <span class="text-danger">*</span></label>
+                <select id="statusLayanan" class="form-select" required>
+                  <option value="aktif">Aktif</option>
+                  <option value="nonaktif">Nonaktif</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-kua btn-sm">Simpan Layanan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin-layanan.js"></script>
+</body>
+</html>

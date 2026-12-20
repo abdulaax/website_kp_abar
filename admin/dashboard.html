@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Panel Petugas KUA Medan Marelan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="../css/style.css" rel="stylesheet">
+</head>
+<body>
+  <div class="admin-wrapper">
+    <!-- Sidebar Desktop -->
+    <aside id="sidebarDesktop" class="admin-sidebar admin-sidebar-desktop"></aside>
+
+    <!-- Offcanvas Sidebar Mobile -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="sidebarMobile" aria-labelledby="sidebarMobileLabel">
+      <div class="offcanvas-header border-bottom">
+        <h5 class="offcanvas-title fw-bold" id="sidebarMobileLabel">Panel Petugas</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Tutup"></button>
+      </div>
+      <div class="offcanvas-body" id="sidebarMobileBody"></div>
+    </div>
+
+    <!-- Konten Utama -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-outline-secondary btn-sm d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#sidebarMobile">
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <h1 class="h5 fw-bold mb-0">Dashboard</h1>
+        </div>
+        <div id="topbarUserInfo" class="small"></div>
+      </header>
+
+      <main class="admin-content">
+        <div id="alertDashboard" class="d-none mb-3"></div>
+
+        <!-- 4 Kartu Ringkasan sesuai Mockup Gambar 4.9 -->
+        <div class="row g-3 mb-4">
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-label">Pendaftaran Hari Ini</div>
+              <div class="stat-value" id="statHariIni">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-label">Menunggu Verifikasi</div>
+              <div class="stat-value text-warning-emphasis" id="statMenunggu">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-label">Disetujui</div>
+              <div class="stat-value text-success" id="statDisetujui">0</div>
+            </div>
+          </div>
+          <div class="col-6 col-xl-3">
+            <div class="stat-card">
+              <div class="stat-label">Total Bulan Ini</div>
+              <div class="stat-value" id="statBulanIni">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tabel Pendaftaran Menunggu Verifikasi -->
+        <div class="card card-kua">
+          <div class="card-header bg-white py-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+            <h2 class="h6 fw-bold mb-0">Pendaftaran Menunggu Verifikasi</h2>
+            <div class="d-flex gap-2">
+              <button type="button" id="btnResetData" class="btn btn-outline-secondary btn-sm d-none">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Data Contoh
+              </button>
+              <a href="verifikasi.html" class="btn btn-outline-kua btn-sm">Lihat Semua</a>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="table table-hover table-kua mb-0">
+              <thead>
+                <tr>
+                  <th class="ps-3">Kode</th>
+                  <th>Nama Pemohon</th>
+                  <th>Layanan</th>
+                  <th>Jadwal</th>
+                  <th class="text-center pe-3">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tabelMenungguBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal Jadwal Ulang (Reschedule) -->
+  <div class="modal fade" id="modalJadwalUlang" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Jadwalkan Ulang Konsultasi</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <form id="formJadwalUlang">
+          <div class="modal-body">
+            <input type="hidden" id="rescheduleIdPendaftaran">
+            <p class="small text-secondary mb-3">
+              Pemohon: <strong id="rescheduleNamaPemohon"></strong> (<span id="rescheduleKode"></span>)
+            </p>
+            <div class="mb-3">
+              <label for="selectJadwalBaru" class="form-label small fw-semibold">Pilih Jadwal Baru (Kuota Tersedia)</label>
+              <select id="selectJadwalBaru" class="form-select" required></select>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-bs-dismiss="modal">Batal</button>
+            <button type="submit" class="btn btn-kua btn-sm">Simpan Jadwal Baru</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin-dashboard.js"></script>
+</body>
+</html>
